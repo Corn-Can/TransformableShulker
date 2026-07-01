@@ -30,7 +30,7 @@ public class PluginConfig extends YamlConfiguration {
     public String isNotChest = "&cSpecifies that the convertible block is not a Chest.";
     public String isDoubleChest = "&cDouble-Chest not allowed to be converted. You can change the setting in config.";
     public String containShulker = "&cConverting a chest contains is not allowed.";
-    public String transformToShulker = "&aTwo ShulkerShells have been used to convert the Chest into a ShulkerBox.";
-    public String restoreShelkerColor = "&aRestored the color of the ShulkerBox.";
-    public String reColorShelker = "&aRecolored the ShulkerBox.";
+    public String transformToShulker = "&bTwo ShulkerShells have been used to convert the Chest into a ShulkerBox.";
+    public String restoreShelkerColor = "&bRestored the color of the ShulkerBox.";
+    public String reColorShelker = "&bRecolored the ShulkerBox.";
 }

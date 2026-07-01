@@ -7,7 +7,7 @@ plugins {
     id("java-library")
 
     //Fairy framework plugin
-    id("io.fairyproject") version "0.8b1-SNAPSHOT"
+    id("io.fairyproject") version "0.8.6b4-SNAPSHOT"
 
     // Dependency management plugin
     id("io.spring.dependency-management") version "1.1.0"
@@ -38,7 +38,7 @@ fairy {
         fairyPackage.set(properties("package") + ".fairy")
     }
 
-    bukkitProperties().bukkitApi = "1.13"
+    bukkitProperties().bukkitApi = "1.17"
 }
 
 runServer {
