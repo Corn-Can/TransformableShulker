@@ -43,7 +43,7 @@ fairy {
 
 runServer {
     version.set(properties("spigot.version"))
-    javaVersion.set(JavaVersion.VERSION_21)
+    javaVersion.set(JavaVersion.VERSION_26)
 }
 
 val fairy by if (libPlugin) {
@@ -93,6 +93,12 @@ dependencies {
 }
 
 tasks.withType(ShadowJar::class.java) {
+    // Fairy's mc-platform module ships this class for non-Bukkit platforms (Velocity/Bungee);
+    // it downloads PacketEvents resource files from raw.githubusercontent.com at runtime.
+    // Unused on Bukkit (BukkitPacketEventsBuilder never references it), but CurseForge's
+    // scanner rejects any jar containing runtime-download code, so strip it from the shaded jar.
+    exclude("io/fairyproject/mc/protocol/PacketEventsGithubResourceProvider.class")
+
     // Relocate fairy to avoid plugin conflict
     if (libPlugin) {
         relocate("io.fairyproject.bootstrap", "${properties("package")}.fairy.bootstrap")
